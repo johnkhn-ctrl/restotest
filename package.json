@@ -1,0 +1,28 @@
+{
+  "name": "responsive-restaurant-menu-app",
+  "version": "2.0.0",
+  "description": "Fully responsive restaurant digital menu with Cloudflare Pages Functions backend API, Arabic RTL mode, cart, customization, and waiter-readable order screen.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "wrangler pages dev public",
+    "build": "node scripts/validate.mjs",
+    "deploy": "wrangler pages deploy public --project-name responsive-restaurant-menu-app",
+    "check": "node --check server.js && node scripts/validate.mjs"
+  },
+  "keywords": [
+    "restaurant",
+    "menu",
+    "responsive",
+    "rtl",
+    "cloudflare-pages",
+    "pages-functions",
+    "d1",
+    "frontend",
+    "backend"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "wrangler": "latest"
+  }
+}

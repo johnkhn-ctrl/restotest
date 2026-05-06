@@ -1,0 +1,8 @@
+name = "responsive-restaurant-menu-app"
+compatibility_date = "2026-05-06"
+pages_build_output_dir = "./public"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "restaurant_orders"
+database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"

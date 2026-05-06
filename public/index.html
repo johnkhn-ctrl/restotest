@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="description" content="Responsive restaurant digital menu with cart, item customization, Arabic RTL support, and waiter-ready order summary.">
+  <title>Lumière Bistro Menu</title>
+  <link rel="preload" href="/styles.css" as="style">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#menuGrid">Skip to menu</a>
+
+  <div class="app-shell">
+    <header class="topbar" aria-label="Restaurant header">
+      <div class="topbar__inner">
+        <button class="icon-button" id="menuToggle" type="button" aria-label="Open navigation">
+          <span></span><span></span><span></span>
+        </button>
+
+        <div class="brand" aria-label="Restaurant brand">
+          <div class="brand__mark">LB</div>
+          <div>
+            <p class="eyebrow" data-i18n="tableExperience">Table experience</p>
+            <h1 id="restaurantName">Lumière Bistro</h1>
+          </div>
+        </div>
+
+        <div class="topbar__actions">
+          <button class="pill-button" id="languageToggle" type="button" aria-label="Switch language">العربية</button>
+          <button class="pill-button pill-button--cart" id="desktopCartButton" type="button" aria-label="Open cart">
+            <span data-i18n="cart">Cart</span>
+            <strong id="desktopCartCount">0</strong>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-layout">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero__content">
+          <p class="eyebrow" data-i18n="premiumDigitalMenu">Premium digital menu</p>
+          <h2 id="heroTitle" data-i18n="heroTitle">Order smoothly from your table.</h2>
+          <p id="restaurantTagline" class="hero__text">Fresh plates, smooth ordering, and a premium table-side experience.</p>
+          <div class="hero__meta" aria-label="Service highlights">
+            <span data-i18n="freshDaily">Fresh daily</span>
+            <span data-i18n="waiterReady">Waiter-ready summary</span>
+            <span data-i18n="rtlReady">Arabic RTL ready</span>
+          </div>
+        </div>
+        <div class="hero__card" aria-label="Today's highlight">
+          <div class="hero__shine"></div>
+          <p data-i18n="todaySpecial">Today’s special</p>
+          <strong id="todaySpecial">Smoked Ribeye</strong>
+          <span data-i18n="tapCustomize">Tap any dish to customize it</span>
+        </div>
+      </section>
+
+      <nav class="category-nav" aria-label="Menu categories">
+        <div class="category-nav__scroller" id="categoryTabs"></div>
+      </nav>
+
+      <section class="content-grid">
+        <div class="menu-area">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow" data-i18n="browseMenu">Browse menu</p>
+              <h2 data-i18n="chooseItems">Choose your items</h2>
+            </div>
+            <label class="search-box">
+              <span data-i18n="search">Search</span>
+              <input id="searchInput" type="search" autocomplete="off" placeholder="Search dishes, drinks, tags..." data-i18n-placeholder="searchPlaceholder">
+            </label>
+          </div>
+
+          <div class="menu-grid" id="menuGrid" aria-live="polite"></div>
+        </div>
+
+        <aside class="cart-panel" aria-label="Cart summary">
+          <div class="cart-panel__header">
+            <div>
+              <p class="eyebrow" data-i18n="yourTableOrder">Your table order</p>
+              <h2 data-i18n="cartSummary">Cart summary</h2>
+            </div>
+            <button class="text-button" id="clearCartButton" type="button" data-i18n="clear">Clear</button>
+          </div>
+
+          <div class="table-input">
+            <label for="tableNumber" data-i18n="tableNumber">Table number</label>
+            <input id="tableNumber" type="text" inputmode="numeric" maxlength="12" placeholder="e.g. 12" data-i18n-placeholder="tablePlaceholder">
+          </div>
+
+          <div id="cartItems" class="cart-items"></div>
+          <div class="empty-cart" id="emptyCart">
+            <strong data-i18n="emptyCartTitle">Your cart is empty.</strong>
+            <span data-i18n="emptyCartText">Add a dish to build an order the waiter can read quickly.</span>
+          </div>
+
+          <div class="totals" aria-label="Order totals">
+            <div><span data-i18n="subtotal">Subtotal</span><strong id="subtotalAmount">$0.00</strong></div>
+            <div><span data-i18n="tax">Tax</span><strong id="taxAmount">$0.00</strong></div>
+            <div class="totals__grand"><span data-i18n="total">Total</span><strong id="totalAmount">$0.00</strong></div>
+          </div>
+
+          <button class="primary-button" id="showWaiterButton" type="button" disabled data-i18n="showToWaiter">Show to Waiter</button>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <div class="mobile-cart-bar" id="mobileCartBar" role="button" tabindex="0" aria-label="Open cart">
+    <div>
+      <strong id="mobileCartCount">0 items</strong>
+      <span id="mobileCartTotal">$0.00</span>
+    </div>
+    <button type="button" data-i18n="viewCart">View cart</button>
+  </div>
+
+  <div class="overlay" id="sheetOverlay" hidden></div>
+
+  <section class="item-sheet" id="itemSheet" role="dialog" aria-modal="true" aria-labelledby="itemSheetTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="close-button" id="closeItemSheet" type="button" aria-label="Close">×</button>
+    <div class="item-sheet__media">
+      <img id="sheetImage" alt="" loading="lazy">
+    </div>
+    <div class="item-sheet__body">
+      <p class="eyebrow" id="sheetPrepTime"></p>
+      <h2 id="itemSheetTitle"></h2>
+      <p id="sheetDescription"></p>
+      <div id="sheetBadges" class="badges"></div>
+      <form id="itemForm" class="item-form"></form>
+    </div>
+  </section>
+
+  <section class="order-sheet" id="orderSheet" role="dialog" aria-modal="true" aria-labelledby="orderTitle" hidden>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <button class="close-button" id="closeOrderSheet" type="button" aria-label="Close">×</button>
+    <div class="order-sheet__header">
+      <p class="eyebrow" data-i18n="waiterScreen">Waiter screen</p>
+      <h2 id="orderTitle" data-i18n="orderSummary">Order summary</h2>
+      <p data-i18n="waiterInstruction">Show this screen to your waiter. The layout is intentionally large and easy to scan.</p>
+    </div>
+    <div class="order-card" id="waiterSummary"></div>
+    <div class="order-actions">
+      <button class="secondary-button" id="editOrderButton" type="button" data-i18n="keepEditing">Keep editing</button>
+      <button class="primary-button" id="submitOrderButton" type="button" data-i18n="sendOrder">Send order</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

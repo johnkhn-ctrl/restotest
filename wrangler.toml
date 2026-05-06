@@ -1,0 +1,11 @@
+name = "responsive-restaurant-menu-app"
+compatibility_date = "2026-05-06"
+pages_build_output_dir = "./public"
+
+# The app works without D1: /api/orders will still return an order ID and the waiter screen will work.
+# To permanently store order history, create a D1 database in Cloudflare and uncomment/fill this block:
+#
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "restaurant_orders"
+# database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
